@@ -306,3 +306,7 @@ Developed at the Faculty of Engineering, Cairo University, by:
 - Seifeldin Amr
 - Joyce Wael
 - Islam Elrefaey
+
+## License
+
+Released under the [MIT License](LICENSE).
