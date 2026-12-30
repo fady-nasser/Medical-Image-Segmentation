@@ -298,6 +298,11 @@ Contributions are welcome! Areas for improvement:
 
 **Note**: This tool is intended for research and educational purposes. Not for clinical diagnosis or treatment decisions.
 
-## Author
+## Authors
 
-Fady Nasser, B.Sc. Systems and Biomedical Engineering, Cairo University.
+Developed at the Faculty of Engineering, Cairo University, by:
+
+- Fady Nasser
+- Seifeldin Amr
+- Joyce Wael
+- Islam Elrefaey
