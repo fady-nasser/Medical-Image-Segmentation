@@ -11,9 +11,32 @@ A comprehensive web-based platform for visualizing, comparing, and evaluating AI
 ### 3D Visualization
 ![3D Visualization](screenshots/3d_visualization.png)
 
+*Gluteal muscle group for patient s0010: 3D meshes with per-structure colour and opacity controls (left), average Dice / IoU / HD95 for the selected group (bottom left), and raw CT, ground truth and prediction slices side by side (bottom).*
+
 ### VR Mode
 ![VR Mode](screenshots/vr_mode.png)
 
+*Side-by-side stereo VR view of a segmented organ group (Cardboard-style split screen).*
+
+## How It Works
+
+```mermaid
+flowchart LR
+    CT["CT volume<br/>ct.nii.gz (patient s0010)"] --> A
+    GT["Ground-truth masks<br/>data/s0010/segmentations"] --> A
+    subgraph Models["Model outputs (NIfTI masks)"]
+        M1["TotalSegmentator"]
+        M2["MONAI wholeBody_ct_segmentation"]
+        M3["MedIm STU-Net"]
+    end
+    CT --> Models
+    Models --> A["Flask backend (app.py)<br/>NiBabel + SciPy"]
+    A -->|"marching cubes"| B["3D meshes (Three.js, OBJ export)"]
+    A -->|"slice overlays"| C["2D viewer: CT / GT / prediction"]
+    A -->|"Dice, IoU, HD95"| D["Per-organ and average metrics"]
+```
+
+Segmentations are produced offline in `Segmentation.ipynb` and stored as NIfTI masks under `data/`. The web application loads one CT volume with its ground-truth masks, lets you pick a model, and compares that model's masks against the ground truth organ by organ.
 ## Features
 
 ### 🎯 Multi-Model Comparison
@@ -274,3 +297,7 @@ Contributions are welcome! Areas for improvement:
 ---
 
 **Note**: This tool is intended for research and educational purposes. Not for clinical diagnosis or treatment decisions.
+
+## Author
+
+Fady Nasser, B.Sc. Systems and Biomedical Engineering, Cairo University.
